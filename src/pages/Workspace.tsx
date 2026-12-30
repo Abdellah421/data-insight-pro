@@ -14,6 +14,8 @@ import { useToast } from '../context/ToastContext';
 import { exportDataset, generatePDFReport } from '../utils/exporters';
 import { Dataset } from '../types';
 import { trackEvent } from '../utils/analytics';
+import { Seo } from '../seo/Seo';
+import { metaForPath } from '../seo/meta';
 
 const DataUpload = React.lazy(() => import('./DataUpload'));
 const DataExplorer = React.lazy(() => import('./DataExplorer'));
@@ -126,6 +128,7 @@ function DataInsightWorkspace() {
 
   return (
     <div className="flex h-screen h-[100dvh] w-full bg-gray-100 overflow-hidden relative">
+      <Seo meta={metaForPath('/app')} />
       {/* Sidebar Drawer */}
       <Sidebar
         isOpen={sidebarOpen}

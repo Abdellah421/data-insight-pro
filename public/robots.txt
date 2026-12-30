@@ -1,3 +1,5 @@
+# DataInsight Pro — free online data analysis software
+# All public pages are crawlable by search engines and AI/answer engines.
 User-agent: *
 Allow: /
 

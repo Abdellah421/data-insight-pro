@@ -7,9 +7,10 @@ export const Navbar: React.FC = () => {
   const location = useLocation();
 
   const navLinks = [
-    { name: 'Features', href: '/#features' },
-    { name: 'Tools', href: '/#tools' },
-    { name: 'How It Works', href: '/#how-it-works' },
+    { name: 'Tools', href: '/tools' },
+    { name: 'Guides', href: '/guides' },
+    { name: 'Docs', href: '/docs' },
+    { name: 'FAQ', href: '/faq' },
     { name: 'Pricing', href: '/pricing' },
     { name: 'About', href: '/about' },
   ];
@@ -36,7 +37,7 @@ export const Navbar: React.FC = () => {
           </Link>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden md:flex items-center gap-1">
+          <nav aria-label="Main" className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => (
               <a
                 key={link.name}
@@ -68,7 +69,7 @@ export const Navbar: React.FC = () => {
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100 focus:outline-none"
-            aria-label="Toggle navigation menu"
+            aria-label="Toggle navigation menu" aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>

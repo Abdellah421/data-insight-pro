@@ -1,0 +1,34 @@
+# DataInsight Pro
+
+> DataInsight Pro is free online data analysis software. It provides online tools for analyzing, cleaning and visualizing data: open a CSV, Excel or JSON file in your browser and explore, clean, chart and analyze it. No signup, no installation, and files are processed locally in the browser — dataset contents are never uploaded to a server.
+
+## Key facts
+- Price: free, no account, no paywall. Supported by advertising shown only after cookie consent.
+- Supported formats: CSV (.csv), Excel (.xlsx, .xls — first sheet only), JSON (.json, array of objects).
+- Maximum file size: 10 MB.
+- Privacy: parsing, cleaning, statistics and charting run locally in the web browser.
+- Exports: cleaned data (CSV, Excel, JSON), PDF report, generated Python (Pandas) code.
+- Operator: Abdellah Benkhalouq, Morocco. Contact: benkhalouqabdellah@gmail.com
+
+## Tools
+- [Free CSV Analyzer Online](https://data-insight-pro-inky.vercel.app/tools/csv-analyzer): Open a CSV file and immediately see what is inside it: row and column counts, data types, missing values, summary statistics, duplicates, distributions and correlations — then clean it, chart it and export the result.
+- [Free Excel Analyzer Online](https://data-insight-pro-inky.vercel.app/tools/excel-analyzer): Open an .xlsx or .xls spreadsheet in your browser and get an instant profile of its data — column types, missing values, duplicates and statistics — then clean, chart and export it, without installing Microsoft Excel.
+- [Free Online Data Cleaning Tool](https://data-insight-pro-inky.vercel.app/tools/data-cleaner): Fix the problems that quietly ruin analysis — duplicate rows, missing values, outliers and inconsistent columns — with guided one-click operations, then export a clean dataset or the Python code that reproduces your steps.
+- [Free Online Data Visualization Tool](https://data-insight-pro-inky.vercel.app/tools/data-visualizer): Turn rows and columns into charts people actually understand: pick your variables, choose a chart type, and explore distributions, trends and correlations interactively — then include the charts in a PDF report.
+- [All tools](https://data-insight-pro-inky.vercel.app/tools): compare the four tools by task, input and output.
+- [Workspace](https://data-insight-pro-inky.vercel.app/app): the application itself.
+
+## Documentation and answers
+- [Documentation](https://data-insight-pro-inky.vercel.app/docs): formats, limits, workspace panels, exports, privacy model, troubleshooting.
+- [FAQ](https://data-insight-pro-inky.vercel.app/faq): pricing, privacy, formats, limits and capability answers.
+- [About](https://data-insight-pro-inky.vercel.app/about): what DataInsight Pro is, who runs it, and what it does not do.
+- [Pricing](https://data-insight-pro-inky.vercel.app/pricing): free, with technical (not paywalled) limits.
+
+## Guides
+- [How to Analyze a CSV File Online for Free (No Signup)](https://data-insight-pro-inky.vercel.app/guides/analyze-csv-online): Upload any CSV file and get instant summaries, statistics and charts — right in your browser, without installing anything or creating an account.
+- [How to Turn Excel Data into Charts in Minutes](https://data-insight-pro-inky.vercel.app/guides/excel-charts): From raw spreadsheet to presentation-ready charts: the fastest way to visualize Excel data online and export it in a PDF report.
+- [CSV vs Excel: Which Format Should You Use for Data Analysis?](https://data-insight-pro-inky.vercel.app/guides/csv-vs-excel): The honest breakdown of when a simple CSV beats a full Excel workbook — and when it does not.
+- [How to Clean Messy Data Online for Free (No Signup)](https://data-insight-pro-inky.vercel.app/guides/clean-data-online): Duplicate rows, missing values, inconsistent labels — fix the most common data quality problems in minutes, right in your browser.
+- [How to Remove Duplicates from a CSV or Excel File Online](https://data-insight-pro-inky.vercel.app/guides/remove-duplicates): Double-counted orders and repeated customers skew every total. Find and remove duplicate rows fast — free, no signup.
+- [Correlation Analysis Online: Find Relationships in Your Data](https://data-insight-pro-inky.vercel.app/guides/correlation-analysis): Does ad spend drive sales? Learn how to run correlation analysis in your browser and read the results like an analyst.
+- [How to Make a Pivot Table Online Without Excel](https://data-insight-pro-inky.vercel.app/guides/pivot-table-online): Summarize thousands of rows into clean totals by category — no Excel, no formulas. Build pivot summaries free in your browser.

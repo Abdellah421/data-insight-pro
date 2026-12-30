@@ -1,16 +1,17 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import {
   Upload, Database, BarChart2, ShieldCheck, CheckCircle2, Zap,
   FileSpreadsheet, FileText, FileJson, Brain, Code, ArrowRight,
-  Filter, LineChart, Sparkles, ChevronDown, Activity, Layers, Download
+  Filter, LineChart, Sparkles, Activity, Layers, Download
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import AdSlot from '../components/AdSlot';
+import { Seo, FaqSection } from '../seo/Seo';
+import { FAQS, GUIDES, metaForPath, graphSchema, organizationSchema, websiteSchema, softwareApplicationSchema, faqSchema, webPageSchema } from '../seo/meta';
 
 export const LandingPage: React.FC = () => {
-  const [activeFaq, setActiveFaq] = useState<number | null>(null);
 
   const heroBenefits = [
     'CSV, Excel & JSON',
@@ -149,35 +150,19 @@ export const LandingPage: React.FC = () => {
     },
   ];
 
-  const faqs = [
-    {
-      q: 'Is DataInsight Pro really free?',
-      a: 'Yes! DataInsight Pro is completely free to use with no hidden fees, paywalls, or mandatory signups.',
-    },
-    {
-      q: 'Do I need to create an account or sign in?',
-      a: 'No account or login is required. You can immediately access the full application at /app and begin analyzing your files.',
-    },
-    {
-      q: 'What file formats are supported?',
-      a: 'DataInsight Pro supports CSV (.csv), Excel (.xlsx, .xls), and JSON (.json) files containing tabular data records.',
-    },
-    {
-      q: 'Is my data uploaded to a server?',
-      a: 'No. All file parsing, statistical processing, cleaning, and visualization generation are performed 100% client-side directly inside your web browser. Your dataset content never leaves your device.',
-    },
-    {
-      q: 'Can I clean and transform my data online?',
-      a: 'Yes. You can impute missing values, drop duplicate rows, detect outliers, transform columns, normalize numerical variables, and export the resulting clean dataset.',
-    },
-    {
-      q: 'Can I export Python code for my cleaning steps?',
-      a: 'Yes. DataInsight Pro automatically builds a reproducible Python pipeline script matching all the data cleaning and transformation steps you perform.',
-    },
-  ];
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-gray-900 selection:bg-blue-100 selection:text-blue-700">
+      <Seo
+        meta={metaForPath('/')}
+        schema={graphSchema([
+          organizationSchema(),
+          websiteSchema(),
+          softwareApplicationSchema(),
+          webPageSchema(metaForPath('/'), 'DataInsight Pro — Free Online Data Analysis Tool'),
+          faqSchema(FAQS.slice(0, 6)),
+        ])}
+      />
       {/* Navbar */}
       <Navbar />
 
@@ -197,7 +182,7 @@ export const LandingPage: React.FC = () => {
 
           {/* Supporting Text */}
           <p className="mt-6 text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed font-normal">
-            Upload CSV, Excel, or JSON files and explore statistics, clean your data, create visualizations, and discover insights without installing complicated software.
+            DataInsight Pro is free online data analysis software. Upload a CSV, Excel or JSON file (up to 10 MB) to explore statistics, clean your data and create visualizations — no signup, no installation, and your file is analyzed in your browser, never uploaded to a server.
           </p>
 
           {/* Primary & Secondary CTAs */}
@@ -239,7 +224,7 @@ export const LandingPage: React.FC = () => {
                 <span className="text-xs text-gray-400 ml-2 font-mono">datainsight-pro.app/app</span>
               </div>
               <span className="text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded border border-blue-100">
-                Live Data Workspace
+                Sample workspace preview
               </span>
             </div>
 
@@ -289,7 +274,7 @@ export const LandingPage: React.FC = () => {
                 </div>
 
                 <div className="h-32 bg-gradient-to-r from-blue-50 via-indigo-50 to-emerald-50 rounded-xl border border-gray-200 flex items-center justify-center text-xs text-gray-500 font-mono">
-                  [ Interactive Chart Engine Preview ]
+                  Charts, statistics and cleaning panels appear here once you open a file
                 </div>
               </div>
             </div>
@@ -301,10 +286,8 @@ export const LandingPage: React.FC = () => {
       <section id="how-it-works" className="py-16 md:py-24 bg-white border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-blue-600 mb-2">Simple 4-Step Process</h2>
-            <p className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
-              Analyze Your Data in 4 Simple Steps
-            </p>
+            <p className="text-xs font-bold uppercase tracking-wider text-blue-600 mb-2">Simple 4-Step Process</p>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">Analyze Your Data in 4 Simple Steps</h2>
             <p className="mt-3 text-gray-600 text-base">
               No technical setup, database configuration, or account registration required.
             </p>
@@ -336,10 +319,8 @@ export const LandingPage: React.FC = () => {
       <section id="features" className="py-16 md:py-24 bg-slate-50/60 border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-blue-600 mb-2">Complete Toolkit</h2>
-            <p className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
-              Everything You Need to Analyze Your Data
-            </p>
+            <p className="text-xs font-bold uppercase tracking-wider text-blue-600 mb-2">Complete Toolkit</p>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">Everything You Need to Analyze Your Data</h2>
             <p className="mt-3 text-gray-600 text-base">
               Full-featured statistics, machine learning, data cleaning, and export capabilities right in your browser.
             </p>
@@ -368,7 +349,7 @@ export const LandingPage: React.FC = () => {
                 Work With Your Existing Data Files
               </h2>
               <p className="text-blue-200 text-base mb-8">
-                DataInsight Pro works with standard tabular data formats up to 50,000+ rows instantly.
+                DataInsight Pro works with standard tabular data formats — files up to 10 MB, analyzed locally in your browser.
               </p>
             </div>
 
@@ -378,7 +359,7 @@ export const LandingPage: React.FC = () => {
                   <FileText className="w-6 h-6 text-green-400" />
                   <h3 className="font-bold text-lg">CSV Files</h3>
                 </div>
-                <p className="text-xs text-blue-200">Supports standard comma-separated and tab-delimited text files with custom delimiters.</p>
+                <p className="text-xs text-blue-200">Comma-separated files with a header row. Numbers and booleans are detected automatically.</p>
               </div>
 
               <div className="bg-white/10 backdrop-blur-md p-5 rounded-xl border border-white/10">
@@ -386,7 +367,7 @@ export const LandingPage: React.FC = () => {
                   <FileSpreadsheet className="w-6 h-6 text-emerald-400" />
                   <h3 className="font-bold text-lg">Excel Workbooks</h3>
                 </div>
-                <p className="text-xs text-blue-200">Parses both modern .xlsx and legacy .xls spreadsheets directly without Excel software.</p>
+                <p className="text-xs text-blue-200">Parses modern .xlsx and legacy .xls spreadsheets (first sheet) without Excel software.</p>
               </div>
 
               <div className="bg-white/10 backdrop-blur-md p-5 rounded-xl border border-white/10">
@@ -394,7 +375,7 @@ export const LandingPage: React.FC = () => {
                   <FileJson className="w-6 h-6 text-amber-400" />
                   <h3 className="font-bold text-lg">JSON Datasets</h3>
                 </div>
-                <p className="text-xs text-blue-200">Reads JSON arrays of objects natively and flattens structured key-value pairs.</p>
+                <p className="text-xs text-blue-200">Reads JSON files containing an array of objects, one object per row.</p>
               </div>
             </div>
 
@@ -413,12 +394,10 @@ export const LandingPage: React.FC = () => {
       <section id="tools" className="py-16 md:py-24 bg-slate-50/60 border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-blue-600 mb-2">Dedicated Web Tools</h2>
-            <p className="text-3xl font-extrabold text-gray-900 tracking-tight">
-              Free Data Analysis Tools
-            </p>
+            <p className="text-xs font-bold uppercase tracking-wider text-blue-600 mb-2">Dedicated Web Tools</p>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">Free Data Analysis Tools</h2>
             <p className="mt-3 text-gray-600 text-base">
-              Specific online utilities tailored for your data workflow.
+              Specific online utilities tailored for your data workflow. <Link to="/tools" className="text-blue-700 font-semibold hover:underline">Compare all tools</Link>.
             </p>
           </div>
 
@@ -451,10 +430,8 @@ export const LandingPage: React.FC = () => {
       <section className="py-16 bg-white border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-blue-600 mb-2">Versatile Workflow</h2>
-            <p className="text-3xl font-extrabold text-gray-900 tracking-tight">
-              Built for Anyone Working With Data
-            </p>
+            <p className="text-xs font-bold uppercase tracking-wider text-blue-600 mb-2">Versatile Workflow</p>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">Built for Anyone Working With Data</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -468,6 +445,32 @@ export const LandingPage: React.FC = () => {
         </div>
       </section>
 
+
+      {/* DEFINITION / NO-CODE SECTION */}
+      <section className="py-16 bg-white border-b border-gray-100">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl font-extrabold text-gray-900 mb-4">Data analysis without coding</h2>
+          <p className="text-gray-700 leading-relaxed mb-4">
+            DataInsight Pro is online data analysis software for people who have a file and a
+            question, not a Python environment. Exploratory data analysis (EDA) — profiling columns,
+            checking missing values and duplicates, summarizing distributions and testing
+            relationships — is point-and-click: open the file, read the automatic profile, then clean,
+            chart and export. If you do write code, the tool generates Python (Pandas) code for your
+            cleaning steps so the work is reproducible in your own pipeline.
+          </p>
+          <p className="text-gray-700 leading-relaxed">
+            New to this? Start with a guide:{' '}
+            {GUIDES.slice(0, 3).map((g, i) => (
+              <span key={g.slug}>
+                {i > 0 ? ', ' : ''}
+                <Link to={`/guides/${g.slug}`} className="text-blue-700 font-medium hover:underline">{g.title}</Link>
+              </span>
+            ))}
+            {' '}— or browse <Link to="/guides" className="text-blue-700 font-medium hover:underline">all guides</Link>.
+          </p>
+        </div>
+      </section>
+
       {/* SEO CONTENT SECTION */}
       <section className="py-16 bg-slate-50 border-b border-gray-100">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 prose prose-slate">
@@ -475,10 +478,10 @@ export const LandingPage: React.FC = () => {
             Free Online Data Analysis Platform
           </h2>
           <p className="text-sm text-gray-600 leading-relaxed mb-4">
-            DataInsight Pro is a public, free online platform designed for quick, secure tabular data exploration. Whether you need to quickly inspect a newly downloaded CSV file, clean up missing values in an Excel spreadsheet, or fit a machine learning model to a JSON dataset, DataInsight Pro delivers enterprise-grade analytical tools directly in your browser window.
+            DataInsight Pro is a public, free online platform designed for quick, secure tabular data exploration. Whether you need to quickly inspect a newly downloaded CSV file, clean up missing values in an Excel spreadsheet, or fit a machine learning model to a JSON dataset, DataInsight Pro delivers a complete analytical toolkit directly in your browser window.
           </p>
           <p className="text-sm text-gray-600 leading-relaxed">
-            Unlike traditional desktop statistics software or cloud platforms that require complex account setups, paid subscriptions, and remote data uploads, DataInsight Pro processes every file 100% locally on your own computer. Your data privacy is guaranteed, and analysis completes at maximum native speed.
+            Unlike traditional desktop statistics software or cloud platforms that require complex account setups, paid subscriptions, and remote data uploads, DataInsight Pro processes every file 100% locally on your own computer. Your dataset contents are never transmitted to a server, and analysis runs at your device's native speed.
           </p>
         </div>
       </section>
@@ -487,37 +490,15 @@ export const LandingPage: React.FC = () => {
       <section className="py-16 md:py-24 bg-white border-b border-gray-100">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-blue-600 mb-2">Got Questions?</h2>
-            <p className="text-3xl font-extrabold text-gray-900 tracking-tight">
-              Frequently Asked Questions
-            </p>
+            <p className="text-xs font-bold uppercase tracking-wider text-blue-600 mb-2">Got Questions?</p>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">Frequently Asked Questions</h2>
           </div>
 
-          <div className="space-y-4">
-            {faqs.map((faq, idx) => (
-              <div
-                key={faq.q}
-                className="border border-gray-200 rounded-xl overflow-hidden bg-white"
-              >
-                <button
-                  onClick={() => setActiveFaq(activeFaq === idx ? null : idx)}
-                  className="w-full flex items-center justify-between p-5 text-left font-bold text-gray-900 text-base hover:bg-slate-50 transition"
-                >
-                  <span>{faq.q}</span>
-                  <ChevronDown
-                    className={`w-5 h-5 text-gray-400 transition-transform ${
-                      activeFaq === idx ? 'rotate-180 text-blue-600' : ''
-                    }`}
-                  />
-                </button>
-                {activeFaq === idx && (
-                  <div className="px-5 pb-5 text-sm text-gray-600 border-t border-gray-100 pt-3 leading-relaxed">
-                    {faq.a}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
+          <FaqSection faqs={FAQS.slice(0, 6)} heading="Common questions" />
+          <p className="mt-8 text-center text-sm text-gray-600">
+            More answers in the <Link to="/faq" className="text-blue-700 font-semibold hover:underline">full FAQ</Link>,
+            {' '}or read the <Link to="/docs" className="text-blue-700 font-semibold hover:underline">documentation</Link>.
+          </p>
         </div>
       </section>
 

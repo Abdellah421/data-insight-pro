@@ -64,7 +64,8 @@ const DataUpload: React.FC<DataUploadProps> = ({ onUploadSuccess }) => {
       <div className="text-center space-y-3 max-w-2xl mx-auto">
         <h2 className="text-2xl sm:text-3xl font-bold text-gray-800">Analyze your data in seconds</h2>
         <p className="text-gray-600">
-          Upload a CSV, Excel or JSON file to get started.
+          Upload a CSV, Excel or JSON file (up to 10 MB) to get started. Your file is analyzed
+          locally in your browser — it is never uploaded to a server.
         </p>
       </div>
 
@@ -95,7 +96,7 @@ const DataUpload: React.FC<DataUploadProps> = ({ onUploadSuccess }) => {
           )}
 
           {error && (
-            <div className="flex items-center p-4 bg-red-50 text-red-700 rounded-lg">
+            <div role="alert" className="flex items-center p-4 bg-red-50 text-red-700 rounded-lg">
               <AlertCircle size={20} className="mr-2 flex-shrink-0" />
               <p>{error}</p>
             </div>
